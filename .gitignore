@@ -1,0 +1,16 @@
+# Python Cache & Compiled Files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated report files from main.py
+report.txt
+breach_report.txt
+
+# Local editor & IDE settings (VS Code, PyCharm, etc.)
+.vscode/
+.idea/
+
+# Operating system files (macOS / Windows)
+.DS_Store
+Thumbs.db
