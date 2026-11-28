@@ -66,7 +66,7 @@ def get_advice(rating):
 #2.2 Checks the password on all char_types
 def has_all_char_types(password):
     """Return True if password has all character types"""
-    return any(c.siupper() for c in password) and any(c.islower() for c in password) and any(c.isdigit() for c in password) and any(c in string.punctuation for c in password)
+    return any(c.isupper() for c in password) and any(c.islower() for c in password) and any(c.isdigit() for c in password) and any(c in string.punctuation for c in password)
 
 #5. generate a password (secure and random)
 def generate_password(length = 16):

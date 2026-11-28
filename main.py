@@ -98,7 +98,7 @@ def check_password():
     """Check the password. Return dict or None or Error"""
     password = get_password()
     prefix, suffix = split_hash(hash_password(password))
-    counts = parse_breaches(fetch_range(prefix))
+    counts = parse_range_response(fetch_range(prefix))
     if not counts:
         return None
     else:
