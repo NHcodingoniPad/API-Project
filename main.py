@@ -1,4 +1,8 @@
 import getpass
+from password_tools import generate_password
+from datetime import datetime
+from api_client import fetch_breaches
+from breach_tools import filter_breaches, parse_breaches
 
 # 1. Display menu and get user's choice
 def get_menu_choice():
@@ -60,6 +64,36 @@ def write_report(text, filename="password_report.txt"):
     except OSError:
         print("report couldn't be written to file.")
         return False
+
+
+def get_breaches(sort_by, limit):
+    """Load and filter the breach catalog, return list, none or error"""
+    breaches = parse_breaches(fetch_breaches())
+    if breaches is None:
+        print("The breach list is not avalibel")
+        return None
+    return filter_breaches(breaches, sort_by, limit)
+
+def build_report_text(result, breaches = None):
+    """Ret the report text. Never contains password or hash"""
+    lines = ["Password Awereness Tool report:", datetime.now().strftime("%Y-%m-%d %H:%M:%S")]
+    if result:
+        count = result["count"]
+        rating = result["rating"]
+        lines.append(f"Times found in Breaches: {count}")
+        lines.append(f"Rating: {rating }")
+        lines.append(result["advice"])
+    for breach in breaches or []:
+        name = breach["Name"]
+        date = breach["BreachDate"]
+        size = breach["PwnCount"]
+        type = ",".join(breach.get("DataClasses", []))
+        lines.append(f"Name: {name} ({date}): {size} Accounts. Data {type}")
+    lines.append("Not found does not mean safe!")
+    lines.append("Data from Have I Been Pwned (haveibeenpwned.com)")
+    return "\n".join(lines)
+
+
 
 def main():
     """It displays the menu in a loop and calls the functions for the chosen option"""
