@@ -4,8 +4,9 @@ __pycache__/
 *$py.class
 
 # Generated report files from main.py
-report.txt
-breach_report.txt
+*-report.txt
+__pychache__/
+.idea/
 
 # Local editor & IDE settings (VS Code, PyCharm, etc.)
 .vscode/

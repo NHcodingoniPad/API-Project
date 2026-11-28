@@ -11,7 +11,7 @@ def get_menu_choice():
     and return the user's selection.
     """
     while True:
-        print("\n===== PASSWORD SECURITY GENERATOR =====")
+        print("\n===== PASSWORD AWARENESS TOOL =====")
         print("1. Check your password")
         print("2. Show newest branch")
         print("3. Show the 10 biggest breaches")
