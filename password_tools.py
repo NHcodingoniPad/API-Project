@@ -78,25 +78,3 @@ def generate_password(length = 16):
         if has_all_char_types(password):
             return password
 
-#test:
-#if __name__ == "__main__":
-  #  test_password = "password"
-
-   # full_hash = hash_password(test_password)
-   # print("1. Hash:  ", full_hash)
-
-   # prefix, suffix = split_hash(full_hash)
-   # print("2. Prefix:", prefix, )
-   # print("   Suffix:", suffix, "(stays here)")
-
-   # fake_answer = "1E4C9B93F3F0682250B6CF8331B7EE68FD8:3861493\n0018A45C4D1DEF81644B54AB7F969B88D65:10"
-   # counts = parse_range_response(fake_answer)
-   # print("3. Dictionary:", counts)
-
-  #  count = get_pwned_count(suffix, counts)
-   # print("4. Count: ", count)
-
-   # rating = rate_risk(count)
-   # print("5. Rating:", rating)
-
-   # print("6. Advice:", get_advice(rating))

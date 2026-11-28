@@ -1,11 +1,9 @@
 """Here are all the functions related to the API communication"""
 import urllib.request
 import urllib.error
-import json
-from asyncio import Timeout
 
 PASSWORD_URL = "https://api.pwnedpasswords.com/range/"
-BREACH_URL = "https://haveibeenpwned.com/api/v3/breach"
+BREACH_URL = "https://haveibeenpwned.com/api/v3/breaches"
 USER_AGENT = "PasswordAwarenessTool-StudentProject"
 
 def http_get(url: str):
@@ -18,9 +16,9 @@ def http_get(url: str):
     except urllib.error.HTTPError as e:
         print(f"the service answered with an error: {e.code}")
     except urllib.error.URLError as e:
-        print(f"Connection error: {e.code}")
+        print(f"Connection error")
     except TimeoutError as e:
-        print(f"Connection timed out: {e.code} - {e.reason}")
+        print(f"Connection timed out")
     return None
 
 def fetch_range(prefix):
@@ -32,7 +30,7 @@ def fetch_breaches():
 
 def load_sample(path: str):
     try:
-        with open(path, encoding="utf 8") as f:
+        with open(path, encoding="utf-8") as f:
             return f.read()
     except FileNotFoundError:
         print(f"File not found: {path}")

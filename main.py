@@ -1,7 +1,7 @@
 import getpass
-from password_tools import generate_password
 from datetime import datetime
-from api_client import fetch_breaches
+from password_tools import generate_password, get_advice, get_pwned_count, hash_password, split_hash, parse_range_response, rate_risk
+from api_client import fetch_breaches, fetch_range
 from breach_tools import filter_breaches, parse_breaches
 
 # 1. Display menu and get user's choice
@@ -94,6 +94,18 @@ def build_report_text(result, breaches = None):
     return "\n".join(lines)
 
 
+def check_password():
+    """Check the password. Return dict or None or Error"""
+    password = get_password()
+    prefix, suffix = split_hash(hash_password(password))
+    counts = parse_breaches(fetch_range(prefix))
+    if not counts:
+        return None
+    else:
+        count = get_pwned_count(suffix, counts)
+        rating = rate_risk(count)
+        return {"count": count, "rating": rating, "advice": get_advice(rating)}
+
 
 def main():
     """It displays the menu in a loop and calls the functions for the chosen option"""
@@ -112,11 +124,11 @@ def main():
             else:
                 breaches = get_breaches('biggest', 10)
             if breaches:
-                text = build_report_text(breaches)
+                text = build_report_text(None, breaches)
                 print (text)
-                write_report(breaches,'breach-report.txt')
+                write_report(text,'breach-report.txt')
         elif choice == 4:
-            print(f"your new password is" + generate_password())
+            print("your new password is:" + generate_password())
         else:
             print("Goodbye")
             break
