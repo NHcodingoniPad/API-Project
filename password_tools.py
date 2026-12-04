@@ -51,7 +51,7 @@ def rate_risk(count):
 
 def get_advice(rating):
     if rating == "not found":
-        return "Not found but not found does not mean safe! Please change Passwords regularily!"
+        return "Not found but not found does not mean safe! Please change Passwords regularly!"
     if rating == "invalid":
         return "The result could not be rated."
     if rating == "compromised":
