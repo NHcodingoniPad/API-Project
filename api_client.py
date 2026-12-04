@@ -5,6 +5,7 @@ import urllib.error
 PASSWORD_URL = "https://api.pwnedpasswords.com/range/"
 BREACH_URL = "https://haveibeenpwned.com/api/v3/breaches"
 USER_AGENT = "PasswordAwarenessTool-StudentProject"
+SAMPLE_DIR = "sample_data/"
 
 def http_get(url: str):
     """Returns a response from an url (text) or None if not available"""
@@ -21,13 +22,17 @@ def http_get(url: str):
         print(f"The service did not respond in time")
     return None
 
-def fetch_range(prefix):
-    """Fetches all the suffixes of a given prefix"""
+def fetch_range(prefix, use_samples= False, sample_file="range.sample.txt"):
+    """Return the range text from the API, or from a sample file in sample mode"""
+    if use_samples:
+        return load_sample(SAMPLE_DIR + sample_file)
     return http_get(PASSWORD_URL + prefix)
 
 
-def fetch_breaches():
-    """Fetches all the breaches in the breach catalog"""
+def fetch_breaches(use_samples= False, sample_file="breaches_ok.json"):
+    """Return the breach catalog text from the API, or from a sample file in sample mode"""
+    if use_samples:
+        return load_sample(SAMPLE_DIR + sample_file)
     return http_get(BREACH_URL)
 
 def load_sample(path: str):

@@ -1,8 +1,11 @@
 import getpass
+import sys
 from datetime import datetime
 from password_tools import generate_password, get_advice, get_pwned_count, hash_password, split_hash, parse_range_response, rate_risk
 from api_client import fetch_breaches, fetch_range
 from breach_tools import filter_breaches, parse_breaches
+
+USE_SAMPLES = "--samples" in sys.argv
 
 # 1. Display menu and get user's choice
 def get_menu_choice():
@@ -69,7 +72,7 @@ def write_report(text, filename="password-report.txt"):
 
 def get_breaches(sort_by, limit):
     """Load and filter the breach catalog, return list, none or error"""
-    breaches = parse_breaches(fetch_breaches())
+    breaches = parse_breaches(fetch_breaches(USE_SAMPLES))
     if breaches is None:
         print("The breach list is not avaliable.")
         return None
@@ -99,17 +102,24 @@ def check_password():
     """Check the password. Return dict or None or Error"""
     password = get_password()
     prefix, suffix = split_hash(hash_password(password))
-    counts = parse_range_response(fetch_range(prefix))
-    if not counts:
+    text = fetch_range(prefix, USE_SAMPLES)
+    if text is None:
+        print("Password check not possible. Check your connection")
         return None
-    else:
-        count = get_pwned_count(suffix, counts)
-        rating = rate_risk(count)
-        return {"count": count, "rating": rating, "advice": get_advice(rating)}
+    counts = parse_range_response(text)
+    if counts is None:
+        print("The answer of the service could not be read")
+        return None
+    count = get_pwned_count(suffix, counts)
+    rating = rate_risk(count)
+    return {"count": count, "rating": rating, "advice": get_advice(rating)}
 
 
 def main():
     """It displays the menu in a loop and calls the functions for the chosen option"""
+    if USE_SAMPLES:
+        print("Sample mode; using files from sample_data/")
+
     while True:
 
         choice = get_menu_choice()
