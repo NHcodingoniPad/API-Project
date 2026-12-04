@@ -13,7 +13,7 @@ def get_menu_choice():
     while True:
         print("\n===== PASSWORD AWARENESS TOOL =====")
         print("1. Check your password")
-        print("2. Show newest branch")
+        print("2. Show newest breach")
         print("3. Show the 10 biggest breaches")
         print("4. Generate a new password password")
         print("5. Quit")
