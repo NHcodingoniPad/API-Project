@@ -1,0 +1,14 @@
+Password Awareness Tool report:
+2026-12-04 21:24:20
+Name: SynthientCredentialStuffingThreatData (2025-04-11): 1957476021 Accounts. Datatypes: Email addresses,Passwords
+Name: Collection1 (2019-01-07): 772904991 Accounts. Datatypes: Email addresses,Passwords
+Name: VerificationsIO (2019-02-25): 763117241 Accounts. Datatypes: Dates of birth,Email addresses,Employers,Genders,Geographic locations,IP addresses,Job titles,Names,Phone numbers,Physical addresses
+Name: OnlinerSpambot (2017-08-28): 711477622 Accounts. Datatypes: Email addresses,Passwords
+Name: PDL (2019-10-16): 622161052 Accounts. Datatypes: Email addresses,Employers,Geographic locations,Job titles,Names,Phone numbers,Social media profiles
+Name: ExploitIn (2016-10-13): 593427119 Accounts. Datatypes: Email addresses,Passwords
+Name: Facebook (2019-08-01): 509458528 Accounts. Datatypes: Dates of birth,Email addresses,Employers,Genders,Geographic locations,Names,Phone numbers,Relationship statuses
+Name: AntiPublic (2016-12-16): 457962538 Accounts. Datatypes: Email addresses,Passwords
+Name: RiverCityMedia (2017-01-01): 393430309 Accounts. Datatypes: Email addresses,IP addresses,Names,Physical addresses
+Name: TelegramCombolists (2024-05-28): 361468099 Accounts. Datatypes: Email addresses,Passwords,Usernames
+Not found does not mean safe!
+Data from Have I Been Pwned (haveibeenpwned.com)
