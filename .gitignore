@@ -5,12 +5,10 @@ __pycache__/
 
 # Generated report files from main.py
 *-report.txt
-__pychache__/
 .idea/
 
 # Local editor & IDE settings (VS Code, PyCharm, etc.)
 .vscode/
-.idea/
 
 # Operating system files (macOS / Windows)
 .DS_Store

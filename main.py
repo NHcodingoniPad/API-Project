@@ -15,7 +15,7 @@ def get_menu_choice():
         print("1. Check your password")
         print("2. Show newest breach")
         print("3. Show the 10 biggest breaches")
-        print("4. Generate a new password password")
+        print("4. Generate a new password")
         print("5. Quit")
 
         choice = input("Enter your choice (1-5): ").strip()
@@ -40,7 +40,7 @@ def is_valid_password(password):
 def get_password():
     """
     Ask the user to enter a password with hidden input
-    until is_valid password is ture!
+    until is_valid password is true!
     """
     while True:
         password = getpass.getpass("Enter your password: ")
@@ -51,15 +51,16 @@ def get_password():
 
 
 # 4. Write password information to a report
-def write_report(text, filename="password_report.txt"):
+def write_report(text, filename="password-report.txt"):
     """
     Write password security results to a report file.
     Does not save the actual password.
-    Retruns true when it has worked, false otherwise.
+    Returns true when it has worked, false otherwise.
     """
     try:
         with open(filename, "w", encoding="utf-8") as file:
             file.write(text)
+            print(f"Report written to {filename}")
         return True
     except OSError:
         print("report couldn't be written to file.")
@@ -70,13 +71,13 @@ def get_breaches(sort_by, limit):
     """Load and filter the breach catalog, return list, none or error"""
     breaches = parse_breaches(fetch_breaches())
     if breaches is None:
-        print("The breach list is not avalibel")
+        print("The breach list is not avaliable.")
         return None
     return filter_breaches(breaches, sort_by, limit)
 
 def build_report_text(result, breaches = None):
     """Ret the report text. Never contains password or hash"""
-    lines = ["Password Awereness Tool report:", datetime.now().strftime("%Y-%m-%d %H:%M:%S")]
+    lines = ["Password Awareness Tool report:", datetime.now().strftime("%Y-%m-%d %H:%M:%S")]
     if result:
         count = result["count"]
         rating = result["rating"]
@@ -87,8 +88,8 @@ def build_report_text(result, breaches = None):
         name = breach["Name"]
         date = breach["BreachDate"]
         size = breach["PwnCount"]
-        type = ",".join(breach.get("DataClasses", []))
-        lines.append(f"Name: {name} ({date}): {size} Accounts. Data {type}")
+        data_types = ",".join(breach.get("DataClasses", []))
+        lines.append(f"Name: {name} ({date}): {size} Accounts. Datatypes: {data_types}")
     lines.append("Not found does not mean safe!")
     lines.append("Data from Have I Been Pwned (haveibeenpwned.com)")
     return "\n".join(lines)
@@ -123,10 +124,14 @@ def main():
                 breaches = get_breaches('newest', 1)
             else:
                 breaches = get_breaches('biggest', 10)
-            if breaches:
+            if breaches is None:
+                pass
+            elif len(breaches) == 0:
+                print("No breaches found")
+            else:
                 text = build_report_text(None, breaches)
-                print (text)
-                write_report(text,'breach-report.txt')
+                print(text)
+                write_report(text, 'breach-report.txt')
         elif choice == 4:
             print("your new password is:" + generate_password())
         else:
@@ -135,4 +140,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\nProgram ended")

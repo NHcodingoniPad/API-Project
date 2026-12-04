@@ -4,18 +4,21 @@ import string
 
 
 def hash_password(password):
+    """Hash a password and return its SHA256 hash"""
     password_bytes = password.encode('utf-8')
     hash_text = hashlib.sha1(password_bytes).hexdigest()
     return hash_text.upper()
 
 
 def split_hash(hash_value):
+    """Split a hash value into its components, prefix and suffix"""
     prefix = hash_value[:5]
     suffix = hash_value[5:]
     return prefix, suffix
 
 
 def parse_range_response(text):
+    """Parse the response from the API Answer"""
     if text is None or text.strip() == "":
         return None
 
@@ -36,6 +39,7 @@ def parse_range_response(text):
     return counts
 
 def get_pwned_count(suffix, counts):
+    """Get pwned count for a given suffix in counts"""
     if suffix in counts:
         return counts[suffix]
     else:
@@ -43,6 +47,7 @@ def get_pwned_count(suffix, counts):
 
 
 def rate_risk(count):
+    """Rate risk score for password count"""
     if count == 0:
         return "not found"
     if count < 0:
@@ -52,8 +57,9 @@ def rate_risk(count):
     return "weak"
 
 def get_advice(rating):
+    """Get advice score for pwned password count"""
     if rating == "not found":
-        return "Not found but not found does not mean safe! Please change Passwords regularly!"
+        return "Not found, but that does not mean safe! Please change passwords regularly!"
     if rating == "invalid":
         return "The result could not be rated."
     if rating == "compromised":
@@ -70,6 +76,7 @@ def has_all_char_types(password):
 
 #5. generate a password (secure and random)
 def generate_password(length = 16):
+    """Generate a password with random characters that is safe"""
     if length < 16:
         raise ValueError("Password is too short (at least 16 characters)")
     characters = string.ascii_letters + string.digits + string.punctuation

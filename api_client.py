@@ -14,21 +14,24 @@ def http_get(url: str):
         with urllib.request.urlopen(request, timeout=10) as response:
             return response.read().decode('utf-8')
     except urllib.error.HTTPError as e:
-        print(f"the service answered with an error: {e.code}")
-    except urllib.error.URLError as e:
-        print(f"Connection error")
-    except TimeoutError as e:
-        print(f"Connection timed out")
+        print(f"The service answered with an error: {e.code} - too many requests")
+    except urllib.error.URLError:
+        print("Connection error, no connection to the service. Are you online?")
+    except TimeoutError:
+        print(f"The service did not respond in time")
     return None
 
 def fetch_range(prefix):
+    """Fetches all the suffixes of a given prefix"""
     return http_get(PASSWORD_URL + prefix)
 
 
 def fetch_breaches():
+    """Fetches all the breaches in the breach catalog"""
     return http_get(BREACH_URL)
 
 def load_sample(path: str):
+    """Loads a sample from the breach catalog if there is one"""
     try:
         with open(path, encoding="utf-8") as f:
             return f.read()
