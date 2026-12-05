@@ -92,16 +92,16 @@ def test_parse_breaches():
     assert parse_breaches("not json") is None
     assert parse_breaches("[]") == []
     assert parse_breaches('{"Name": "A"}') is None
-    missing = '{"Name": "A", "BreachDate": "2020-12-20"}'
+    missing = '[{"Name": "A", "BreachDate": "2020-12-20"}]'
     assert len(parse_breaches(missing)) == 0
-    ok = '{"Name": "A", "BreachDate": "2020-12-20", "PwnCount": 5}'
+    ok = '[{"Name": "A", "BreachDate": "2020-12-20", "PwnCount": 5}]'
     assert parse_breaches(ok)[0]["Name"] == "A"
 
 def test_filter_breaches():
     assert filter_breaches(BREACHES, "newest",1)[0]["Name"] == "C"
     assert filter_breaches(BREACHES, "biggest",1)[0]["Name"] == "B"
     assert len(filter_breaches(BREACHES, "newest",3)) == 3
-    assert len(filter_breaches([], "biggest",3)) == []
+    assert filter_breaches([], "biggest",3) == []
 
 def test_build_report_text():
     result={"count":5, "rating": "weak", "advice": "Change it"}
