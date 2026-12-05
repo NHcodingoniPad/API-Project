@@ -4,7 +4,7 @@ Command-line or terminal program (Python 3, standard library only) that checks w
 and shows information about known data breaches.
 Student Project, Global API Project. 
 
-Repository: Here is the link of the public repo
+Repository: https://github.com/NHcodingoniPad/API-Project
 
 ## What it does
 - Checks a password against the Have I Been Pwned (HIBP) Pwned Password API.
