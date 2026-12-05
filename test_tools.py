@@ -98,8 +98,8 @@ def test_parse_breaches():
     assert parse_breaches(ok)[0]["Name"] == "A"
 
 def test_filter_breaches():
-    assert filter_breaches(BREACHES, "newest",1)[0]["Names"] == "C"
-    assert filter_breaches(BREACHES, "biggest",1)[0]["Names"] == "B"
+    assert filter_breaches(BREACHES, "newest",1)[0]["Name"] == "C"
+    assert filter_breaches(BREACHES, "biggest",1)[0]["Name"] == "B"
     assert len(filter_breaches(BREACHES, "newest",3)) == 3
     assert len(filter_breaches([], "biggest",3)) == []
 
