@@ -15,14 +15,16 @@ def http_get(url: str):
         with urllib.request.urlopen(request, timeout=10) as response:
             return response.read().decode('utf-8')
     except urllib.error.HTTPError as e:
-        print(f"The service answered with an error: {e.code} - too many requests")
+        print(f"The service answered with an error: {e.code}")
+        if e.code == 429:
+            print("Too Many Requests, please try again later")
     except urllib.error.URLError:
         print("Connection error, no connection to the service. Are you online?")
     except TimeoutError:
         print(f"The service did not respond in time")
     return None
 
-def fetch_range(prefix, use_samples= False, sample_file="range.sample.txt"):
+def fetch_range(prefix, use_samples= False, sample_file="range_sample.txt"):
     """Return the range text from the API, or from a sample file in sample mode"""
     if use_samples:
         return load_sample(SAMPLE_DIR + sample_file)

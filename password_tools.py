@@ -4,7 +4,7 @@ import string
 
 
 def hash_password(password):
-    """Hash a password and return its SHA256 hash"""
+    """Hash a password and return its SHA-1 hash"""
     password_bytes = password.encode('utf-8')
     hash_text = hashlib.sha1(password_bytes).hexdigest()
     return hash_text.upper()
