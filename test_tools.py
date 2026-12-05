@@ -112,7 +112,9 @@ def test_build_report_text():
 
 if __name__ == "__main__":
     tests = [test_hash_password, test_split_hash, test_parse_range_response,
-             test_get_pwned_count, test_rate_risk, test_get_advice]
+             test_get_pwned_count, test_rate_risk, test_get_advice, test_has_all_char_types,
+             test_generate_password, test_is_valid_password, test_parse_breaches, test_filter_breaches,
+             test_build_report_text]
 
     failed = 0
     for test in tests:
