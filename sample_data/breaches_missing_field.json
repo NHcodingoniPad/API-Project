@@ -1,0 +1,7 @@
+[
+  {"Name": "ExampleShop", "BreachDate": "2023-05-14", "PwnCount": 1200000, "DataClasses": ["Email addresses", "Passwords"]},
+  {"Name": "DemoForum", "BreachDate": "2021-11-02", "PwnCount": 8500000, "DataClasses": ["Usernames", "Passwords"]},
+  {"Name": "TestMail", "BreachDate": "2024-03-20", "DataClasses": ["Email addresses"]},
+  {"Name": "SampleGames", "BreachDate": "2019-08-30", "PwnCount": 25000000, "DataClasses": ["Email addresses", "IP addresses"]},
+  {"Name": "FakeBank", "BreachDate": "2022-01-09", "PwnCount": 450000, "DataClasses": ["Names", "Phone numbers"]}
+]
